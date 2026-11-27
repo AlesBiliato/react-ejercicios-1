@@ -1,0 +1,144 @@
+:root {
+  --fondo: #f1f3f9;
+  --tarjeta: #ffffff;
+  --texto: #2b2d42;
+  --suave: #6b7089;
+  --borde: #e1e4ef;
+  --primario: #5b5bd6;
+  --primario-hover: #4949c2;
+  --peligro: #e5484d;
+  --radio: 12px;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: var(--fondo);
+  transition: background-color 0.3s;
+}
+
+/* Enlace de vuelta al índice */
+body > a {
+  display: block;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+  color: var(--primario);
+  font-weight: 600;
+  text-decoration: none;
+}
+body > a:hover { text-decoration: underline; }
+
+/* Tarjeta principal */
+#root > div,
+body > ol,
+body > h1,
+body > p {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#root > div,
+body > ol {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(40, 44, 90, 0.08);
+}
+
+h1 { margin: 0 0 1rem; font-size: 1.6rem; text-align: center; }
+body > p { text-align: center; color: var(--suave); margin-top: 0; }
+p { line-height: 1.5; word-break: break-word; }
+
+/* Formularios */
+input[type="text"],
+input[type="number"],
+textarea {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--texto);
+  max-width: 100%;
+}
+textarea { width: 100%; resize: vertical; }
+input:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+}
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--primario); }
+
+form, #root > div > div { margin: 0.75rem 0; }
+
+/* Botones */
+button {
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--primario);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+button:hover:not(:disabled) { background: var(--primario-hover); }
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Listas */
+ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  background: var(--fondo);
+  border-radius: 8px;
+}
+li button { background: var(--peligro); margin: 0; padding: 0.35rem 0.8rem; }
+li button:hover:not(:disabled) { background: #c93b40; }
+li label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+
+/* Índice */
+body > ol { list-style: none; counter-reset: ej; padding: 1rem; }
+body > ol li { padding: 0; counter-increment: ej; justify-content: flex-start; }
+body > ol li a {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+body > ol li a::before {
+  content: counter(ej);
+  display: inline-block;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: 0.75rem;
+  line-height: 1.8rem;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--primario);
+  color: #fff;
+  font-size: 0.9rem;
+}
+body > ol li:hover { background: #e4e6f7; }
+
+code {
+  padding: 0.2rem 0.5rem;
+  background: var(--fondo);
+  border-radius: 6px;
+  font-size: 1.05rem;
+}
