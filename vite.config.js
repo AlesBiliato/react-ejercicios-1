@@ -15,6 +15,7 @@ export default defineConfig({
         ejercicio1: resolve(__dirname, "js_ejercicio_1.html"),
         ejercicio2: resolve(__dirname, "js_ejercicio_2.html"),
         ejercicio3: resolve(__dirname, "js_ejercicio_3.html"),
+        ejercicio4: resolve(__dirname, "js_ejercicio_4.html"),
       },
     },
   },
